@@ -1,0 +1,9 @@
+.git
+.env*
+.vercel
+node_modules
+.svelte-kit
+*.md
+*.pdf
+*.zip
+assets

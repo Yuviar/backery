@@ -1,42 +1,42 @@
 /* ==========================================================================
-   Kampung Kue — Stylesheet Utama
+   Kampung Kue — Stylesheet Utama (SvelteKit + Svelte 5)
    Sumber kebenaran visual: design.md & 12 SVG asli client
-   Font lokal: Google Sans (UI & badan) + Noto Serif Condensed (judul)
+   Font lokal di static/fonts/: Google Sans + Noto Serif Condensed
    ========================================================================== */
 
 /* 1. FONT LOKAL (@font-face, tanpa CDN)
    ========================================================================== */
 @font-face {
   font-family: 'Google Sans';
-  src: url('../fonts/google-sans/GoogleSans-Regular.ttf') format('truetype');
+  src: url('/fonts/google-sans/GoogleSans-Regular.ttf') format('truetype');
   font-weight: 400;
   font-style: normal;
   font-display: swap;
 }
 @font-face {
   font-family: 'Google Sans';
-  src: url('../fonts/google-sans/GoogleSans-Italic.ttf') format('truetype');
+  src: url('/fonts/google-sans/GoogleSans-Italic.ttf') format('truetype');
   font-weight: 400;
   font-style: italic;
   font-display: swap;
 }
 @font-face {
   font-family: 'Google Sans';
-  src: url('../fonts/google-sans/GoogleSans-Medium.ttf') format('truetype');
+  src: url('/fonts/google-sans/GoogleSans-Medium.ttf') format('truetype');
   font-weight: 500;
   font-style: normal;
   font-display: swap;
 }
 @font-face {
   font-family: 'Google Sans';
-  src: url('../fonts/google-sans/GoogleSans-SemiBold.ttf') format('truetype');
+  src: url('/fonts/google-sans/GoogleSans-SemiBold.ttf') format('truetype');
   font-weight: 600;
   font-style: normal;
   font-display: swap;
 }
 @font-face {
   font-family: 'Google Sans';
-  src: url('../fonts/google-sans/GoogleSans-Bold.ttf') format('truetype');
+  src: url('/fonts/google-sans/GoogleSans-Bold.ttf') format('truetype');
   font-weight: 700;
   font-style: normal;
   font-display: swap;
@@ -44,56 +44,56 @@
 
 @font-face {
   font-family: 'Noto Serif Condensed';
-  src: url('../fonts/noto-serif/NotoSerif_Condensed-Regular.ttf') format('truetype');
+  src: url('/fonts/noto-serif/NotoSerif_Condensed-Regular.ttf') format('truetype');
   font-weight: 400;
   font-style: normal;
   font-display: swap;
 }
 @font-face {
   font-family: 'Noto Serif Condensed';
-  src: url('../fonts/noto-serif/NotoSerif_Condensed-Italic.ttf') format('truetype');
+  src: url('/fonts/noto-serif/NotoSerif_Condensed-Italic.ttf') format('truetype');
   font-weight: 400;
   font-style: italic;
   font-display: swap;
 }
 @font-face {
   font-family: 'Noto Serif Condensed';
-  src: url('../fonts/noto-serif/NotoSerif_Condensed-Medium.ttf') format('truetype');
+  src: url('/fonts/noto-serif/NotoSerif_Condensed-Medium.ttf') format('truetype');
   font-weight: 500;
   font-style: normal;
   font-display: swap;
 }
 @font-face {
   font-family: 'Noto Serif Condensed';
-  src: url('../fonts/noto-serif/NotoSerif_Condensed-MediumItalic.ttf') format('truetype');
+  src: url('/fonts/noto-serif/NotoSerif_Condensed-MediumItalic.ttf') format('truetype');
   font-weight: 500;
   font-style: italic;
   font-display: swap;
 }
 @font-face {
   font-family: 'Noto Serif Condensed';
-  src: url('../fonts/noto-serif/NotoSerif_Condensed-SemiBold.ttf') format('truetype');
+  src: url('/fonts/noto-serif/NotoSerif_Condensed-SemiBold.ttf') format('truetype');
   font-weight: 600;
   font-style: normal;
   font-display: swap;
 }
 @font-face {
   font-family: 'Noto Serif Condensed';
-  src: url('../fonts/noto-serif/NotoSerif_Condensed-SemiBoldItalic.ttf') format('truetype');
+  src: url('/fonts/noto-serif/NotoSerif_Condensed-SemiBoldItalic.ttf') format('truetype');
   font-weight: 600;
   font-style: italic;
   font-display: swap;
 }
 @font-face {
   font-family: 'Noto Serif Condensed';
-  src: url('../fonts/noto-serif/NotoSerif_Condensed-Bold.ttf') format('truetype');
+  src: url('/fonts/noto-serif/NotoSerif_Condensed-Bold.ttf') format('truetype');
   font-weight: 700;
   font-style: normal;
   font-display: swap;
 }
 @font-face {
   font-family: 'Noto Serif Condensed';
-  src: url('../fonts/noto-serif/NotoSerif_Condensed-BoldItalic.ttf') format('truetype');
+  src: url('/fonts/noto-serif/NotoSerif_Condensed-BoldItalic.ttf') format('truetype');
   font-weight: 700;
   font-style: italic;
   font-display: swap;
@@ -294,24 +294,8 @@ button {
   transform: translateY(-2px);
 }
 
-.btn--biru-muda {
-  background-color: var(--biru-muda);
-  color: var(--ungu);
-  padding: 11px 24px;
-  border-radius: 12px;
-}
-
-.btn--biru-muda:hover {
-  background-color: #9CC0F5;
-}
-
-/* 5. SCALLOP HIJAU & NAVIGASI PILL MELAYANG (semua halaman)
+/* 5. SCALLOP HIJAU & NAVIGASI PILL MELAYANG (persisten di +layout.svelte)
    ========================================================================== */
-.site-header {
-  position: relative;
-  z-index: 100;
-}
-
 .scallop-bar {
   position: relative;
   width: 100%;
@@ -319,10 +303,6 @@ button {
   overflow: hidden;
   line-height: 0;
   pointer-events: none;
-}
-
-.scallop-bar--sky {
-  background-color: transparent;
 }
 
 .scallop-svg {
@@ -434,20 +414,12 @@ button {
   color: var(--ungu);
 }
 
-/* Mobile Nav Drawer */
+/* Mobile Nav Drawer (transisi dikelola Svelte fade/fly) */
 .mobile-nav-backdrop {
   position: fixed;
   inset: 0;
   z-index: 600;
   background: rgba(46, 26, 71, 0.52);
-  opacity: 0;
-  pointer-events: none;
-  transition: opacity 0.25s ease;
-}
-
-.mobile-nav-backdrop.is-open {
-  opacity: 1;
-  pointer-events: auto;
 }
 
 .mobile-nav-drawer {
@@ -462,13 +434,7 @@ button {
   display: flex;
   flex-direction: column;
   gap: 20px;
-  transform: translateX(100%);
-  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
   box-shadow: -12px 0 36px rgba(46, 26, 71, 0.2);
-}
-
-.mobile-nav-drawer.is-open {
-  transform: translateX(0);
 }
 
 .mobile-nav-drawer__top {
@@ -521,7 +487,102 @@ button {
   gap: 12px;
 }
 
-/* 6. HERO LANDING & HEADER HALAMAN DALAM (Scallop + Langit + Kubah Putih)
+/* 5B. LAYAR PEMBUKA KUTIPAN 100VH PER SESI (Comp 1.mp4 2:30 0:00–0:05)
+   ========================================================================== */
+html.intro-seen .intro-curtain {
+  display: none;
+}
+
+.intro-curtain {
+  position: relative;
+  z-index: 520;
+  background-color: var(--ungu);
+  color: var(--putih);
+  min-height: 100vh;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(48px, 8vw, 96px) clamp(20px, 5vw, 48px) clamp(88px, 12vh, 128px);
+  text-align: center;
+  overflow: hidden;
+  cursor: pointer;
+}
+
+.intro-curtain__inner {
+  max-width: min(1160px, 100%);
+  margin-inline: auto;
+}
+
+.intro-curtain__text {
+  margin: 0 auto;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 500;
+  font-size: clamp(30px, 4.3vw, 74px);
+  line-height: 1.24;
+  color: var(--putih);
+  letter-spacing: -0.01em;
+}
+
+.intro-curtain__line {
+  display: block;
+}
+
+@keyframes introLineIn {
+  from {
+    opacity: 0.01;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.intro-curtain__line--1 {
+  animation: introLineIn 0.92s cubic-bezier(0.22, 1, 0.36, 1) 0.16s both;
+}
+
+.intro-curtain__line--2 {
+  animation: introLineIn 0.92s cubic-bezier(0.22, 1, 0.36, 1) 0.76s both;
+}
+
+.intro-curtain__cta {
+  position: absolute;
+  left: 0;
+  right: 0;
+  margin-inline: auto;
+  width: fit-content;
+  bottom: clamp(28px, 5vh, 52px);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 11px 24px;
+  border-radius: var(--radius-pill);
+  border: 1.5px solid rgba(255, 255, 255, 0.34);
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--putih);
+  font-family: var(--font-sans);
+  font-size: clamp(14px, 0.95vw, 16px);
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  transition: background-color 0.22s ease, border-color 0.22s ease, color 0.22s ease;
+  animation: introLineIn 0.72s cubic-bezier(0.22, 1, 0.36, 1) 1.22s both;
+}
+
+.intro-curtain__cta:hover {
+  background: var(--kuning);
+  border-color: var(--kuning);
+  color: var(--ungu);
+}
+
+.intro-curtain__arrow {
+  flex-shrink: 0;
+}
+
+/* 6. HERO LANDING & HEADER HALAMAN DALAM (Scallop + Langit + Disc Wipe / Kubah Putih)
    ========================================================================== */
 .hero {
   position: relative;
@@ -535,6 +596,77 @@ button {
   background: linear-gradient(180deg, var(--biru) 0%, #98BFF4 55%, #DCE9FC 100%);
   overflow: hidden;
   padding-bottom: 0;
+}
+
+/* Transisi Disc Putih Naik-Mengembang (Comp 1.mp4 2:30 0:12–0:14 & Comp 1_2 / Comp 1 terbaru 0:48–0:50) */
+.disc-wipe {
+  position: relative;
+  width: 100%;
+  height: clamp(118px, 13.5vw, 240px);
+  overflow: hidden;
+  pointer-events: none;
+  margin-top: clamp(6px, 1vw, 18px);
+}
+
+.disc-wipe__circle {
+  position: absolute;
+  left: 50%;
+  top: 10%;
+  width: clamp(540px, 88vw, 1520px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background-color: var(--putih);
+  transform-origin: 50% 0%;
+  will-change: transform;
+  box-shadow: 0 -10px 44px rgba(255, 255, 255, 0.28);
+}
+
+.disc-wipe__seam {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -2px;
+  height: 12px;
+  background-color: var(--putih);
+}
+
+.hero__disc-overlay {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -2px;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.hero__disc-overlay .disc-wipe {
+  height: clamp(72px, 8.5vw, 150px);
+  margin-top: 0;
+}
+
+.hero__disc-overlay .disc-wipe__circle {
+  top: 18%;
+}
+
+/* Gerak doodle melayang sangat pelan (tidak dipakai di /jenis-kue) */
+@keyframes doodleDriftSlow {
+  0% {
+    translate: 0 0;
+  }
+  50% {
+    translate: 0 -9px;
+  }
+  100% {
+    translate: 0 0;
+  }
+}
+
+.doodle-drift-slow {
+  animation: doodleDriftSlow 16s ease-in-out infinite;
+}
+
+.doodle-drift-slow-alt {
+  animation: doodleDriftSlow 20s ease-in-out -7s infinite;
 }
 
 .hero__doodle,
@@ -613,7 +745,6 @@ button {
   text-shadow: 0 2px 14px rgba(46, 26, 71, 0.14);
 }
 
-/* Sinar matahari + 5 siluet rumah + kubah putih hero */
 .hero__scene {
   position: relative;
   width: 100%;
@@ -627,7 +758,6 @@ button {
   display: block;
 }
 
-/* Kubah putih untuk halaman dalam (Jenis Kue, Atur Kunjungan, Galeri) */
 .page-hero__dome-wrap {
   position: relative;
   width: 100%;
@@ -671,7 +801,7 @@ button {
   z-index: 2;
 }
 
-/* 8. INDEX.HTML — TENTANG & STATISTIK
+/* 8. LANDING — TENTANG & STATISTIK
    ========================================================================== */
 .about {
   padding-top: clamp(32px, 4vw, 72px);
@@ -711,7 +841,6 @@ button {
   max-width: 62ch;
 }
 
-/* Statistik 4 kolom bergaris hijau (bukan kartu-kartu terpisah) */
 .stats {
   padding: clamp(24px, 3vw, 48px) 0 clamp(64px, 7vw, 128px);
 }
@@ -772,7 +901,7 @@ button {
   margin-top: 22px;
 }
 
-/* 9. STRIP DAUN PISANG + 5 KUE CUT-OUT MENEMBUS STRIP
+/* 9. STRIP DAUN PISANG + 5 KUE CUT-OUT
    ========================================================================== */
 .banana-strip {
   position: relative;
@@ -786,7 +915,7 @@ button {
   width: 100%;
   min-height: clamp(130px, 14vw, 240px);
   background-color: var(--hijau-gelap);
-  background-image: url('../img/daun-pisang.webp');
+  background-image: url('/img/daun-pisang.webp');
   background-size: cover;
   background-position: center;
   display: flex;
@@ -829,7 +958,7 @@ button {
   transform: translateY(36%);
 }
 
-/* 10. PENDIRI (IBU CHAIRUL MAHPUDUAH) & LINIMASA PERJALANAN
+/* 10. PENDIRI & LINIMASA PERJALANAN
    ========================================================================== */
 .founder {
   padding: clamp(24px, 4vw, 64px) 0 clamp(72px, 8vw, 136px);
@@ -893,7 +1022,6 @@ button {
   margin-bottom: 0;
 }
 
-/* Linimasa Perjalanan */
 .timeline {
   padding: clamp(16px, 3vw, 48px) 0 clamp(100px, 11vw, 190px);
   text-align: center;
@@ -995,12 +1123,15 @@ button {
   color: var(--teks);
 }
 
-/* Lengkung transisi kubah putih bawah masuk ke latar ungu */
 .dome-bottom-cap {
   position: relative;
   background-color: var(--ungu);
   line-height: 0;
   margin-top: -1px;
+}
+
+.dome-bottom-cap--sky {
+  background: linear-gradient(180deg, #2E1A47 0%, #273D80 100%);
 }
 
 .dome-bottom-cap svg {
@@ -1009,38 +1140,43 @@ button {
   display: block;
 }
 
-/* 11. JAM BUKA (BUSUR 03:30) & KUTIPAN — LATAR UNGU
+/* 11. JAM BUKA — BUSUR MATAHARI DI LANGIT BIRU BERAWAN (Comp 1.mp4 2:30 0:36–0:44)
    ========================================================================== */
 .jam-buka {
   position: relative;
   background-color: var(--ungu);
   color: var(--putih);
   overflow: hidden;
-  padding: clamp(56px, 7vw, 120px) 0 clamp(56px, 6vw, 108px);
+  padding: clamp(56px, 7vw, 120px) 0 clamp(72px, 8vw, 136px);
   text-align: center;
+}
+
+.jam-buka--sky {
+  background: linear-gradient(180deg, #273D80 0%, #2F68C6 34%, #5B9AF0 74%, #7CACF0 100%);
 }
 
 .jam-buka__lead {
   position: relative;
   z-index: 3;
-  margin: 0 auto clamp(36px, 5vw, 76px);
+  margin: 0 auto clamp(28px, 4vw, 60px);
   max-width: 44ch;
   font-size: clamp(18px, 1.5vw, 27px);
   line-height: 1.5;
   font-weight: 500;
   color: var(--putih);
   padding-inline: 20px;
+  text-shadow: 0 2px 16px rgba(34, 18, 54, 0.24);
 }
 
 .jam-buka__arc-stage {
   position: relative;
   width: 100%;
-  min-height: clamp(320px, 34vw, 560px);
+  min-height: clamp(360px, 37vw, 620px);
   display: flex;
   flex-direction: column;
   align-items: center;
-  justify-content: flex-start;
-  padding-top: clamp(20px, 3vw, 44px);
+  justify-content: flex-end;
+  padding-bottom: clamp(28px, 4vw, 56px);
 }
 
 .jam-buka__arc-svg {
@@ -1051,80 +1187,54 @@ button {
   pointer-events: none;
 }
 
-.jam-buka__moon {
+.jam-buka__caption {
   position: relative;
   z-index: 3;
-  width: clamp(148px, 14vw, 224px);
-  aspect-ratio: 1;
-  display: grid;
-  place-items: center;
-}
-
-.jam-buka__moon-svg {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-}
-
-.jam-buka__time {
-  position: relative;
-  z-index: 2;
-  margin-top: 18px;
-  font-family: var(--font-serif);
-  font-style: italic;
-  font-weight: 700;
-  font-size: clamp(34px, 3.3vw, 56px);
-  color: var(--ungu);
-  letter-spacing: -0.02em;
-}
-
-.jam-buka__status {
-  position: relative;
-  z-index: 3;
-  margin: clamp(18px, 2vw, 32px) 0 0;
-  font-size: clamp(22px, 1.9vw, 34px);
-  font-weight: 600;
-  color: var(--putih);
-}
-
-.jam-buka__sub {
-  position: relative;
-  z-index: 3;
-  margin: clamp(36px, 5.5vw, 92px) auto 0;
-  max-width: 34ch;
-  font-size: clamp(16px, 1.35vw, 24px);
-  line-height: 1.5;
-  color: rgba(255, 255, 255, 0.92);
+  margin-top: clamp(190px, 21vw, 310px);
   padding-inline: 20px;
 }
 
-/* Kutipan Ungu */
-.quote-section {
-  position: relative;
-  background-color: var(--ungu);
-  color: var(--putih);
-  padding: clamp(72px, 10vw, 180px) 20px clamp(96px, 12vw, 210px);
-  text-align: center;
-  overflow: hidden;
-}
-
-.quote-section__text {
-  margin: 0 auto;
-  max-width: 24ch;
-  font-family: var(--font-sans);
+.jam-buka__status {
+  margin: 0;
+  font-family: var(--font-serif);
   font-style: italic;
-  font-weight: 500;
-  font-size: clamp(26px, 3vw, 52px);
-  line-height: 1.32;
+  font-size: clamp(28px, 2.5vw, 44px);
+  font-weight: 700;
   color: var(--putih);
+  text-shadow: 0 2px 16px rgba(34, 18, 54, 0.26);
 }
 
-/* Transisi ungu ke latar putih Kabar Kegiatan (sudut melengkung seperti SVG-05) */
+.jam-buka__sub {
+  margin: clamp(14px, 1.8vw, 24px) auto 0;
+  max-width: 40ch;
+  font-size: clamp(16px, 1.3vw, 22px);
+  line-height: 1.55;
+  color: var(--putih);
+  text-shadow: 0 1px 12px rgba(34, 18, 54, 0.22);
+}
+
+.jam-buka__dawn-note {
+  display: none;
+  margin: 18px auto 0;
+  padding: 8px 18px;
+  border-radius: var(--radius-pill);
+  background: rgba(46, 26, 71, 0.42);
+  color: rgba(255, 255, 255, 0.96);
+  font-size: 14px;
+  line-height: 1.45;
+}
+
 .rounded-sheet-top {
   position: relative;
   background-color: var(--ungu);
-  padding-top: 0;
+}
+
+.rounded-sheet-top--sky {
+  background-color: var(--biru);
+}
+
+.rounded-sheet-top--sky > .rounded-sheet-bottom {
+  background: linear-gradient(180deg, var(--biru) 0%, var(--biru) 45%, var(--ungu) 55%, var(--ungu) 100%);
 }
 
 .rounded-sheet-top__inner {
@@ -1180,7 +1290,6 @@ button {
   padding: clamp(64px, 7vw, 116px) 0 clamp(56px, 6vw, 96px);
 }
 
-/* 3 kartu biru / pink / biru tidak sejajar seperti design.md §4 */
 .kegiatan__grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -1244,7 +1353,6 @@ button {
   text-align: center;
 }
 
-/* Kabar Warta — 3 kartu hijau */
 .warta {
   padding: clamp(56px, 6vw, 96px) 0 clamp(84px, 9vw, 152px);
 }
@@ -1315,7 +1423,7 @@ button {
   transform: translateY(-1px);
 }
 
-/* 13. FOOTER BERSAMA (fix design web-07.svg)
+/* 13. FOOTER BERSAMA (persisten di +layout.svelte)
    ========================================================================== */
 .site-footer {
   position: relative;
@@ -1404,7 +1512,7 @@ button {
   gap: 12px;
 }
 
-/* 14. KATALOG JENIS KUE — BINTANG UTAMA (ala chefmasanyc.com, palet Kampung Kue)
+/* 14. KATALOG JENIS KUE — BINTANG UTAMA (Svelte flip + drag inertia + drawer)
    ========================================================================== */
 .katalog-intro {
   text-align: center;
@@ -1421,14 +1529,6 @@ button {
   color: var(--ungu);
 }
 
-.katalog-intro__note {
-  margin: 12px auto 0;
-  max-width: 54ch;
-  font-size: clamp(15px, 1vw, 17px);
-  color: var(--teks-sekunder);
-}
-
-/* Panggung lapangan kue interaktif */
 .katalog-stage {
   position: relative;
   width: 100%;
@@ -1447,7 +1547,6 @@ button {
   cursor: grabbing;
 }
 
-/* Latar katalog meredup saat drawer terbuka */
 .katalog-stage.is-dimmed .katalog-field {
   opacity: 0.34;
   filter: saturate(0.75);
@@ -1462,100 +1561,60 @@ button {
   transition: opacity 0.28s ease, filter 0.28s ease;
 }
 
-/* Tile cut-out transparan tanpa bingkai kartu */
+/* Tile cut-out transparan — satu pemilik animasi:
+   .kue-tile dimiliki Svelte (animate:flip + in:fly/out:fade saat filter);
+   .kue-tile__inner hanya untuk animasi muncul satu kali saat katalog pertama masuk layar */
 .kue-tile {
   position: absolute;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 8px;
+  display: block;
   padding: 10px;
   border: none;
   background: transparent;
   text-align: center;
   cursor: pointer;
-  transform: translate(-50%, -50%);
   z-index: 1;
 }
 
-.katalog-field.is-animated .kue-tile {
-  transition: left 0.56s cubic-bezier(0.22, 1, 0.36, 1), top 0.56s cubic-bezier(0.22, 1, 0.36, 1);
+.kue-tile__inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
 }
 
-.kue-tile.is-no-pos-transition {
-  transition: none !important;
-}
-
-@keyframes kuePopIn {
-  0% {
-    opacity: 0;
-    transform: translate(-50%, calc(-50% + 18px)) scale(0.56) rotate(var(--kue-tilt, -5deg));
+@keyframes kueTileAppear {
+  from {
+    opacity: 0.01;
+    transform: translateY(22px);
   }
-  68% {
+  to {
     opacity: 1;
-    transform: translate(-50%, calc(-50% - 4px)) scale(1.05) rotate(0deg);
-  }
-  100% {
-    opacity: 1;
-    transform: translate(-50%, -50%) scale(1) rotate(0deg);
+    transform: translateY(0);
   }
 }
 
-@keyframes kuePopOut {
-  0% {
-    opacity: 1;
-    transform: translate(-50%, -50%) scale(1);
-  }
-  100% {
-    opacity: 0;
-    transform: translate(-50%, calc(-50% + 10px)) scale(0.62);
-  }
-}
-
-@keyframes kueSelectPop {
-  0% {
-    transform: scale(1) translateY(0);
-  }
-  45% {
-    transform: scale(1.16) translateY(-8px) rotate(-2deg);
-  }
-  100% {
-    transform: scale(1.08) translateY(-4px) rotate(0deg);
-  }
-}
-
-.kue-tile.kue-tile--entering {
-  animation: kuePopIn 0.46s cubic-bezier(0.22, 1, 0.36, 1) var(--enter-delay, 0ms) backwards;
-}
-
-.kue-tile.kue-tile--leaving {
-  pointer-events: none;
-  animation: kuePopOut 0.18s ease-in forwards;
+.kue-tile__inner.is-appearing {
+  animation: kueTileAppear 0.48s cubic-bezier(0.22, 1, 0.36, 1) var(--appear-delay, 0ms) both;
 }
 
 .kue-tile.is-selected {
   z-index: 15;
 }
 
-.kue-tile.is-selected .kue-tile__img {
-  animation: kueSelectPop 0.42s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-  filter: drop-shadow(0 20px 28px rgba(48, 128, 82, 0.34));
-}
-
 .kue-tile__img {
-  width: var(--tile-size, 175px);
-  height: var(--tile-size, 175px);
+  width: var(--tile-size, 164px);
+  height: var(--tile-size, 164px);
   object-fit: contain;
   filter: drop-shadow(0 12px 18px rgba(46, 26, 71, 0.15));
   pointer-events: none;
-  transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1), filter 0.26s ease;
+  transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), filter 0.24s ease;
 }
 
 .kue-tile__name {
   display: inline-block;
   padding: 4px 12px;
   border-radius: var(--radius-pill);
-  background: rgba(255, 255, 255, 0.88);
+  background: rgba(255, 255, 255, 0.9);
   font-family: var(--font-sans);
   font-size: 15px;
   font-weight: 600;
@@ -1571,6 +1630,11 @@ button {
   filter: drop-shadow(0 20px 26px rgba(46, 26, 71, 0.22));
 }
 
+.kue-tile.is-selected .kue-tile__img {
+  transform: scale(1.1) translateY(-6px);
+  filter: drop-shadow(0 20px 28px rgba(48, 128, 82, 0.34));
+}
+
 .kue-tile:hover .kue-tile__name,
 .kue-tile:focus-visible .kue-tile__name,
 .kue-tile.is-selected .kue-tile__name {
@@ -1578,11 +1642,6 @@ button {
   color: var(--putih);
 }
 
-.kue-tile[hidden] {
-  display: none;
-}
-
-/* Hint pill "Drag to explore" */
 .katalog-hint {
   position: absolute;
   top: 22px;
@@ -1600,15 +1659,8 @@ button {
   font-weight: 600;
   box-shadow: 0 10px 24px rgba(46, 26, 71, 0.2);
   pointer-events: none;
-  transition: opacity 0.35s ease, transform 0.35s ease;
 }
 
-.katalog-hint.is-hidden {
-  opacity: 0;
-  transform: translate(-50%, -10px);
-}
-
-/* Status jumlah tampil kanan atas */
 .katalog-count {
   position: absolute;
   top: 22px;
@@ -1624,7 +1676,6 @@ button {
   pointer-events: none;
 }
 
-/* Zoom dua level (+ / -) di kiri bawah */
 .katalog-zoom {
   position: absolute;
   left: 24px;
@@ -1662,17 +1713,6 @@ button {
   cursor: default;
 }
 
-@keyframes countBump {
-  0% { transform: scale(1); }
-  45% { transform: scale(1.08); }
-  100% { transform: scale(1); }
-}
-
-.katalog-count.is-bumped {
-  animation: countBump 0.32s cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-/* Filter pill tengah bawah */
 .katalog-filters {
   position: absolute;
   left: 50%;
@@ -1703,42 +1743,29 @@ button {
   color: var(--ungu);
   font-size: 14px;
   font-weight: 600;
-  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease, transform 0.18s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s ease;
+  transition: background-color 0.18s ease, color 0.18s ease, border-color 0.18s ease, transform 0.16s ease;
   white-space: nowrap;
 }
 
 .filter-pill:active {
-  transform: scale(0.94);
+  transform: scale(0.95);
 }
 
 .filter-pill:hover {
   border-color: var(--hijau-gelap);
   background-color: #EFF8F2;
-  transform: translateY(-1px);
-}
-
-@keyframes filterPillPop {
-  0% { transform: scale(0.92); }
-  55% { transform: scale(1.06); }
-  100% { transform: scale(1); }
 }
 
 .filter-pill[aria-pressed="true"] {
   background-color: var(--hijau-gelap);
   border-color: var(--hijau-gelap);
   color: var(--putih);
-  box-shadow: 0 6px 16px rgba(48, 128, 82, 0.28);
-  animation: filterPillPop 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+  box-shadow: 0 6px 16px rgba(48, 128, 82, 0.25);
 }
 
 .filter-pill__x {
-  display: none;
   font-size: 16px;
   line-height: 1;
-}
-
-.filter-pill[aria-pressed="true"] .filter-pill__x {
-  display: inline;
 }
 
 .filter-clear {
@@ -1750,6 +1777,7 @@ button {
   font-size: 14px;
   font-weight: 600;
   white-space: nowrap;
+  transition: background-color 0.18s ease, color 0.18s ease;
 }
 
 .filter-clear:hover {
@@ -1757,24 +1785,12 @@ button {
   color: var(--putih);
 }
 
-.filter-clear[hidden] {
-  display: none;
-}
-
-/* Drawer Detail Kue dari kiri ±35% desktop, layar penuh HP */
+/* Drawer Detail Kue (transisi dikelola Svelte fade + fly) */
 .kue-drawer-backdrop {
   position: fixed;
   inset: 0;
   z-index: 700;
   background: rgba(46, 26, 71, 0.42);
-  opacity: 0;
-  pointer-events: none;
-  transition: opacity 0.28s ease;
-}
-
-.kue-drawer-backdrop.is-open {
-  opacity: 1;
-  pointer-events: auto;
 }
 
 .kue-drawer {
@@ -1786,16 +1802,33 @@ button {
   max-width: 100vw;
   z-index: 710;
   background: var(--putih);
+  border-right: 4px solid rgba(56, 153, 96, 0.28);
   box-shadow: 18px 0 48px rgba(46, 26, 71, 0.24);
-  transform: translateX(-104%);
-  transition: transform 0.34s cubic-bezier(0.22, 1, 0.36, 1);
   display: flex;
   flex-direction: column;
   overflow-y: auto;
+  overflow-x: hidden;
 }
 
-.kue-drawer.is-open {
-  transform: translateX(0);
+.kue-drawer__doodle {
+  position: absolute;
+  width: 210px;
+  opacity: 0.24;
+  pointer-events: none;
+  user-select: none;
+  z-index: 0;
+}
+
+.kue-drawer__doodle--top {
+  top: 44px;
+  right: -76px;
+  transform: rotate(18deg);
+}
+
+.kue-drawer__doodle--bottom {
+  bottom: -24px;
+  left: -78px;
+  transform: rotate(-16deg);
 }
 
 .kue-drawer__head {
@@ -1803,11 +1836,11 @@ button {
   align-items: center;
   justify-content: space-between;
   padding: 20px 24px;
-  border-bottom: 1px solid var(--abu-latar);
+  border-bottom: 1.5px solid rgba(56, 153, 96, 0.16);
   position: sticky;
   top: 0;
   background: rgba(255, 255, 255, 0.96);
-  z-index: 2;
+  z-index: 3;
 }
 
 .kue-drawer__label {
@@ -1820,23 +1853,28 @@ button {
   width: 42px;
   height: 42px;
   border-radius: 50%;
-  border: 1.5px solid var(--abu-garis);
-  background: var(--putih);
+  border: 2px solid var(--kuning);
+  background: var(--kuning);
   color: var(--ungu);
-  font-size: 22px;
+  font-size: 24px;
+  font-weight: 700;
   line-height: 1;
   display: grid;
   place-items: center;
-  transition: background-color 0.18s ease, color 0.18s ease;
+  box-shadow: 0 6px 16px rgba(244, 183, 28, 0.3);
+  transition: background-color 0.18s ease, color 0.18s ease, transform 0.18s ease;
 }
 
 .kue-drawer__close:hover {
   background: var(--ungu);
   color: var(--putih);
   border-color: var(--ungu);
+  transform: scale(1.04);
 }
 
 .kue-drawer__body {
+  position: relative;
+  z-index: 2;
   padding: 28px 28px 36px;
   display: flex;
   flex-direction: column;
@@ -1846,6 +1884,7 @@ button {
 
 .kue-drawer__stage {
   background: radial-gradient(circle at 50% 50%, #F4FAF6 0%, #E7F3EC 100%);
+  border: 1.5px solid rgba(56, 153, 96, 0.22);
   border-radius: var(--radius-kartu);
   padding: 28px;
   display: grid;
@@ -1858,57 +1897,6 @@ button {
   height: 220px;
   object-fit: contain;
   filter: drop-shadow(0 16px 24px rgba(46, 26, 71, 0.18));
-}
-
-/* Animasi koreografi konten drawer saat memilih kue */
-@keyframes drawerKueIn {
-  0% {
-    opacity: 0;
-    transform: scale(0.72) rotate(-6deg) translateY(16px);
-  }
-  65% {
-    opacity: 1;
-    transform: scale(1.04) rotate(1.2deg) translateY(-3px);
-  }
-  100% {
-    opacity: 1;
-    transform: scale(1) rotate(0deg) translateY(0);
-  }
-}
-
-@keyframes drawerContentIn {
-  0% {
-    opacity: 0;
-    transform: translateY(14px);
-  }
-  100% {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-.kue-drawer__body.is-animating .kue-drawer__img {
-  animation: drawerKueIn 0.48s cubic-bezier(0.22, 1, 0.36, 1) 0.04s backwards;
-}
-
-.kue-drawer__body.is-animating .kue-drawer__tags {
-  animation: drawerContentIn 0.34s cubic-bezier(0.22, 1, 0.36, 1) 0.08s backwards;
-}
-
-.kue-drawer__body.is-animating .kue-drawer__title {
-  animation: drawerContentIn 0.36s cubic-bezier(0.22, 1, 0.36, 1) 0.12s backwards;
-}
-
-.kue-drawer__body.is-animating .kue-drawer__desc {
-  animation: drawerContentIn 0.36s cubic-bezier(0.22, 1, 0.36, 1) 0.16s backwards;
-}
-
-.kue-drawer__body.is-animating .kue-drawer__price-note {
-  animation: drawerContentIn 0.36s cubic-bezier(0.22, 1, 0.36, 1) 0.2s backwards;
-}
-
-.kue-drawer__body.is-animating .kue-drawer__actions {
-  animation: drawerContentIn 0.36s cubic-bezier(0.22, 1, 0.36, 1) 0.24s backwards;
 }
 
 .kue-drawer__tags {
@@ -1940,8 +1928,16 @@ button {
 .kue-drawer__desc {
   margin: 0;
   font-size: 17px;
-  line-height: 1.65;
+  line-height: 1.72;
   color: var(--teks);
+}
+
+.kue-highlight {
+  background-color: #E2F5E9;
+  color: #1B5A36;
+  font-weight: 600;
+  padding: 1px 4px;
+  border-radius: 5px;
 }
 
 .kue-drawer__price-note {
@@ -1969,7 +1965,6 @@ button {
   color: var(--hijau-gelap);
 }
 
-/* Penutup katalog */
 .katalog-outro {
   text-align: center;
   padding: clamp(56px, 6vw, 108px) 20px clamp(76px, 8vw, 132px);
@@ -1985,7 +1980,7 @@ button {
   color: var(--ungu);
 }
 
-/* 15. ATUR KUNJUNGAN (fix design web-11.svg + 10.svg)
+/* 15. ATUR KUNJUNGAN
    ========================================================================== */
 .visit-intro {
   text-align: center;
@@ -2003,13 +1998,13 @@ button {
 }
 
 .visit-intro__accent {
-  display: block;
+  display: inline;
   font-family: var(--font-serif);
   font-style: italic;
+  font-weight: 700;
   color: var(--pink-teks);
 }
 
-/* Panel 2 kolom Alur Pagi | Alamat & Jam Operasional */
 .visit-overview {
   max-width: 1120px;
   margin-inline: auto;
@@ -2087,7 +2082,6 @@ button {
   color: var(--hijau-gelap);
 }
 
-/* Banner Pengunjung Umum kuning */
 .public-banner {
   max-width: 1120px;
   margin: 0 auto clamp(48px, 6vw, 88px);
@@ -2138,7 +2132,6 @@ button {
   color: var(--ungu);
 }
 
-/* Aksen daun pisang kiri-kanan */
 .leaf-accents {
   position: relative;
   display: flex;
@@ -2151,7 +2144,7 @@ button {
 .leaf-accents__piece {
   width: clamp(90px, 14vw, 240px);
   height: clamp(72px, 9vw, 150px);
-  background-image: url('../img/daun-pisang.webp');
+  background-image: url('/img/daun-pisang.webp');
   background-size: cover;
   background-position: center;
 }
@@ -2164,7 +2157,6 @@ button {
   border-radius: 18px 0 0 18px;
 }
 
-/* Alur Proses Berkegiatan 01-05 & Checklist */
 .steps-section {
   padding-bottom: clamp(64px, 7vw, 112px);
 }
@@ -2261,10 +2253,7 @@ button {
   box-shadow: 0 0 0 3px rgba(56, 153, 96, 0.3);
 }
 
-.step-row__num-col {
-  padding-inline: clamp(16px, 2.5vw, 40px);
-}
-
+.step-row__num-col,
 .step-row__body-col {
   padding-inline: clamp(16px, 2.5vw, 40px);
 }
@@ -2376,7 +2365,6 @@ button {
   color: var(--hijau-gelap);
 }
 
-/* CTA Biru Kunjungan */
 .visit-cta {
   max-width: 980px;
   margin: 0 auto clamp(72px, 8vw, 128px);
@@ -2414,7 +2402,6 @@ button {
   gap: 14px;
 }
 
-/* Panel ringkasan kunjungan (jujur: tidak pura-pura terkirim ke server) */
 .visit-summary-box {
   margin: 24px auto 0;
   max-width: 680px;
@@ -2424,10 +2411,6 @@ button {
   border-radius: 20px;
   padding: 24px;
   border: 2px solid var(--ungu);
-}
-
-.visit-summary-box[hidden] {
-  display: none;
 }
 
 .visit-summary-box__title {
@@ -2463,7 +2446,7 @@ button {
   gap: 12px;
 }
 
-/* 16. GALERI (fix design web-12.svg)
+/* 16. GALERI
    ========================================================================== */
 .gallery-top-cta {
   text-align: center;
@@ -2508,20 +2491,13 @@ button {
   object-fit: cover;
 }
 
-.gallery-caption {
-  padding: 12px 18px;
-  font-size: 14px;
-  color: var(--teks-sekunder);
-  background: var(--putih);
-}
-
-/* 17. MODAL INFO RINGAN (untuk Kabar Warta yang tautannya menunggu client)
+/* 17. TOAST GLOBAL
    ========================================================================== */
 .info-toast {
   position: fixed;
   left: 50%;
   bottom: 24px;
-  transform: translate(-50%, 16px);
+  transform: translateX(-50%);
   z-index: 900;
   max-width: min(520px, calc(100vw - 32px));
   padding: 14px 22px;
@@ -2531,23 +2507,14 @@ button {
   font-size: 15px;
   line-height: 1.45;
   box-shadow: 0 18px 40px rgba(46, 26, 71, 0.3);
-  opacity: 0;
-  pointer-events: none;
-  transition: opacity 0.25s ease, transform 0.25s ease;
 }
 
-.info-toast.is-visible {
-  opacity: 1;
-  transform: translate(-50%, 0);
-  pointer-events: auto;
-}
-
-/* 18. SATU MOMEN TERORKESTRASI PER HALAMAN (CSS @keyframes murni, selalu terlihat penuh)
+/* 18. GERAK TENANG & REVEAL SATU KALI (selalu berakhir opacity 1)
    ========================================================================== */
 @keyframes heroReveal {
   from {
     opacity: 0.01;
-    transform: translateY(14px);
+    transform: translateY(16px);
   }
   to {
     opacity: 1;
@@ -2556,15 +2523,30 @@ button {
 }
 
 .hero-enter {
-  animation: heroReveal 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: heroReveal 0.78s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 .hero-enter--delay-1 {
-  animation-delay: 0.08s;
+  animation-delay: 0.12s;
 }
 
 .hero-enter--delay-2 {
-  animation-delay: 0.14s;
+  animation-delay: 0.22s;
+}
+
+/* Scroll reveal tenang — hanya aktif bila JS menambahkan data-reveal */
+[data-reveal='hidden'] {
+  opacity: 0.01;
+  transform: translate3d(var(--reveal-x, 0px), var(--reveal-y, 22px), 0);
+  will-change: opacity, transform;
+}
+
+[data-reveal='shown'] {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+  transition:
+    opacity var(--reveal-duration, 760ms) cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0ms),
+    transform var(--reveal-duration, 760ms) cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0ms);
 }
 
 /* 19. RESPONSIF: TABLET (<= 1024px) & HP (<= 768px / 390px)
@@ -2598,10 +2580,7 @@ button {
     grid-template-columns: repeat(2, 1fr);
   }
 
-  .kegiatan-card--pink {
-    margin-top: 0;
-  }
-
+  .kegiatan-card--pink,
   .kegiatan-card--biru-kiri {
     margin-top: 0;
   }
@@ -2739,7 +2718,6 @@ button {
     gap: 28px;
   }
 
-  /* Atur kunjungan HP */
   .public-banner {
     grid-template-columns: 1fr;
     text-align: left;
@@ -2782,7 +2760,6 @@ button {
     justify-content: flex-start;
   }
 
-  /* Katalog HP */
   .katalog-stage {
     height: 76vh;
     min-height: 540px;
@@ -2801,10 +2778,6 @@ button {
     transform: none;
     font-size: 12px;
     padding: 7px 12px;
-  }
-
-  .katalog-hint.is-hidden {
-    transform: translateY(-8px);
   }
 
   .katalog-zoom {
@@ -2877,6 +2850,39 @@ button {
     gap: 10px;
   }
 
+  .intro-curtain {
+    padding: 40px 18px 96px;
+  }
+
+  .intro-curtain__text {
+    font-size: clamp(20px, 5.4vw, 30px);
+    line-height: 1.32;
+  }
+
+  .jam-buka__arc-stage {
+    min-height: 360px;
+  }
+
+  .jam-buka__caption {
+    margin-top: 175px;
+  }
+
+  .jam-buka__dawn-group {
+    display: none;
+  }
+
+  .jam-buka__dawn-note {
+    display: inline-block;
+  }
+
+  .disc-wipe {
+    height: 92px;
+  }
+
+  .kue-drawer {
+    border-right: none;
+  }
+
   .kue-drawer__actions .btn {
     padding: 11px 20px;
     font-size: 14px;
@@ -2898,9 +2904,23 @@ button {
     transition-duration: 0.01ms !important;
   }
 
-  .hero-enter {
-    animation: none;
-    opacity: 1;
-    transform: none;
+  .hero-enter,
+  .intro-curtain__line--1,
+  .intro-curtain__line--2,
+  .intro-curtain__cta,
+  .doodle-drift-slow,
+  .doodle-drift-slow-alt,
+  .kue-tile__inner.is-appearing {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+    translate: none !important;
+  }
+
+  [data-reveal='hidden'],
+  [data-reveal='shown'] {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
   }
 }
