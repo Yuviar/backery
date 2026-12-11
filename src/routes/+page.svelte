@@ -304,12 +304,16 @@
     class="hero__doodle hero__doodle--left doodle-drift-slow"
     src="/img/doodle-putih.webp"
     alt=""
+    fetchpriority="low"
+    decoding="async"
     aria-hidden="true"
   />
   <img
     class="hero__doodle hero__doodle--right doodle-drift-slow-alt"
     src="/img/doodle-putih.webp"
     alt=""
+    fetchpriority="low"
+    decoding="async"
     aria-hidden="true"
   />
 

@@ -10,6 +10,7 @@ const config = {
       precompress: false,
       strict: true
     }),
+    inlineStyleThreshold: 65536,
     paths: {
       relative: false
     },

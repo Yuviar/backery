@@ -627,6 +627,7 @@
             src={item.foto}
             alt="Foto {item.nama} khas Kampung Kue"
             loading="eager"
+            decoding="async"
             draggable="false"
           />
           <span class="kue-tile__name">{item.nama}</span>

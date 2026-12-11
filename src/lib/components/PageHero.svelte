@@ -13,6 +13,8 @@
     class:doodle-drift-slow={floatDoodles}
     src="/img/doodle-putih.webp"
     alt=""
+    fetchpriority="low"
+    decoding="async"
     aria-hidden="true"
   />
   <img
@@ -20,6 +22,8 @@
     class:doodle-drift-slow-alt={floatDoodles}
     src="/img/doodle-putih.webp"
     alt=""
+    fetchpriority="low"
+    decoding="async"
     aria-hidden="true"
   />
 
