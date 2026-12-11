@@ -4,39 +4,39 @@
    Font lokal di static/fonts/: Google Sans + Noto Serif Condensed
    ========================================================================== */
 
-/* 1. FONT LOKAL (@font-face, tanpa CDN)
+/* 1. FONT LOKAL (@font-face WOFF2 subset Latin/Indonesia, tanpa CDN)
    ========================================================================== */
 @font-face {
   font-family: 'Google Sans';
-  src: url('/fonts/google-sans/GoogleSans-Regular.ttf') format('truetype');
+  src: url('/fonts/google-sans/GoogleSans-Regular.woff2') format('woff2');
   font-weight: 400;
   font-style: normal;
   font-display: swap;
 }
 @font-face {
   font-family: 'Google Sans';
-  src: url('/fonts/google-sans/GoogleSans-Italic.ttf') format('truetype');
+  src: url('/fonts/google-sans/GoogleSans-Italic.woff2') format('woff2');
   font-weight: 400;
   font-style: italic;
   font-display: swap;
 }
 @font-face {
   font-family: 'Google Sans';
-  src: url('/fonts/google-sans/GoogleSans-Medium.ttf') format('truetype');
+  src: url('/fonts/google-sans/GoogleSans-Medium.woff2') format('woff2');
   font-weight: 500;
   font-style: normal;
   font-display: swap;
 }
 @font-face {
   font-family: 'Google Sans';
-  src: url('/fonts/google-sans/GoogleSans-SemiBold.ttf') format('truetype');
+  src: url('/fonts/google-sans/GoogleSans-SemiBold.woff2') format('woff2');
   font-weight: 600;
   font-style: normal;
   font-display: swap;
 }
 @font-face {
   font-family: 'Google Sans';
-  src: url('/fonts/google-sans/GoogleSans-Bold.ttf') format('truetype');
+  src: url('/fonts/google-sans/GoogleSans-Bold.woff2') format('woff2');
   font-weight: 700;
   font-style: normal;
   font-display: swap;
@@ -44,56 +44,56 @@
 
 @font-face {
   font-family: 'Noto Serif Condensed';
-  src: url('/fonts/noto-serif/NotoSerif_Condensed-Regular.ttf') format('truetype');
+  src: url('/fonts/noto-serif/NotoSerif_Condensed-Regular.woff2') format('woff2');
   font-weight: 400;
   font-style: normal;
   font-display: swap;
 }
 @font-face {
   font-family: 'Noto Serif Condensed';
-  src: url('/fonts/noto-serif/NotoSerif_Condensed-Italic.ttf') format('truetype');
+  src: url('/fonts/noto-serif/NotoSerif_Condensed-Italic.woff2') format('woff2');
   font-weight: 400;
   font-style: italic;
   font-display: swap;
 }
 @font-face {
   font-family: 'Noto Serif Condensed';
-  src: url('/fonts/noto-serif/NotoSerif_Condensed-Medium.ttf') format('truetype');
+  src: url('/fonts/noto-serif/NotoSerif_Condensed-Medium.woff2') format('woff2');
   font-weight: 500;
   font-style: normal;
   font-display: swap;
 }
 @font-face {
   font-family: 'Noto Serif Condensed';
-  src: url('/fonts/noto-serif/NotoSerif_Condensed-MediumItalic.ttf') format('truetype');
+  src: url('/fonts/noto-serif/NotoSerif_Condensed-MediumItalic.woff2') format('woff2');
   font-weight: 500;
   font-style: italic;
   font-display: swap;
 }
 @font-face {
   font-family: 'Noto Serif Condensed';
-  src: url('/fonts/noto-serif/NotoSerif_Condensed-SemiBold.ttf') format('truetype');
+  src: url('/fonts/noto-serif/NotoSerif_Condensed-SemiBold.woff2') format('woff2');
   font-weight: 600;
   font-style: normal;
   font-display: swap;
 }
 @font-face {
   font-family: 'Noto Serif Condensed';
-  src: url('/fonts/noto-serif/NotoSerif_Condensed-SemiBoldItalic.ttf') format('truetype');
+  src: url('/fonts/noto-serif/NotoSerif_Condensed-SemiBoldItalic.woff2') format('woff2');
   font-weight: 600;
   font-style: italic;
   font-display: swap;
 }
 @font-face {
   font-family: 'Noto Serif Condensed';
-  src: url('/fonts/noto-serif/NotoSerif_Condensed-Bold.ttf') format('truetype');
+  src: url('/fonts/noto-serif/NotoSerif_Condensed-Bold.woff2') format('woff2');
   font-weight: 700;
   font-style: normal;
   font-display: swap;
 }
 @font-face {
   font-family: 'Noto Serif Condensed';
-  src: url('/fonts/noto-serif/NotoSerif_Condensed-BoldItalic.ttf') format('truetype');
+  src: url('/fonts/noto-serif/NotoSerif_Condensed-BoldItalic.woff2') format('woff2');
   font-weight: 700;
   font-style: italic;
   font-display: swap;
