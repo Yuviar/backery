@@ -12,30 +12,33 @@
       return {};
     }
 
-    const rect = node.getBoundingClientRect();
-    if (rect.top < window.innerHeight * 0.92) {
-      revealed[key] = true;
-      return {};
-    }
+    let observer = null;
+    let raf1 = 0;
+    let raf2 = 0;
 
-    const observer = new IntersectionObserver(
-      (entries) => {
-        for (const entry of entries) {
-          if (entry.isIntersecting) {
-            revealed[key] = true;
-            observer.disconnect();
-            break;
-          }
-        }
-      },
-      { threshold: 0.14, rootMargin: '0px 0px -30px 0px' }
-    );
-
-    observer.observe(node);
+    raf1 = window.requestAnimationFrame(() => {
+      raf2 = window.requestAnimationFrame(() => {
+        observer = new IntersectionObserver(
+          (entries) => {
+            for (const entry of entries) {
+              if (entry.isIntersecting) {
+                revealed[key] = true;
+              } else if (entry.boundingClientRect.top > 0) {
+                revealed[key] = false;
+              }
+            }
+          },
+          { threshold: 0.14, rootMargin: '0px 0px -30px 0px' }
+        );
+        observer.observe(node);
+      });
+    });
 
     return {
       destroy() {
-        observer.disconnect();
+        if (raf1) window.cancelAnimationFrame(raf1);
+        if (raf2) window.cancelAnimationFrame(raf2);
+        observer?.disconnect();
       }
     };
   }

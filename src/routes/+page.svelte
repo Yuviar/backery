@@ -4,6 +4,8 @@
   import { reveal } from '$lib/actions/reveal.js';
   import { MAPS_URL } from '$lib/utils.js';
 
+  let introDismissedThisLoad = false;
+
   const wartaList = [
     {
       img: '/img/berita-1.webp',
@@ -87,9 +89,7 @@
     return `${(Math.cos(angle) * r).toFixed(1)},${(Math.sin(angle) * r).toFixed(1)}`;
   }).join(' ');
 
-  const INTRO_SESSION_KEY = 'kampungkue_intro_seen';
-
-  let showIntro = $state(true);
+  let showIntro = $state(!introDismissedThisLoad);
   let introPrefersReduced = $state(false);
   let introEl = $state(null);
   let heroEl = $state(null);
@@ -104,8 +104,8 @@
     }
     const introH = introEl.offsetHeight;
     const nextScrollY = Math.max(0, window.scrollY - introH);
+    introDismissedThisLoad = true;
     showIntro = false;
-    document.documentElement.classList.add('intro-seen');
     window.scrollTo({ top: nextScrollY, behavior: 'instant' });
   }
 
@@ -124,7 +124,7 @@
       collapseIntroSeamlessly();
       return;
     }
-    const duration = 680;
+    const duration = 720;
     const startTime = performance.now();
 
     function step(now) {
@@ -199,34 +199,24 @@
       window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false;
     introPrefersReduced = prefersReduced;
 
-    /* Tampilkan layar pembuka hanya sekali per sesi browser (sessionStorage) */
     let removeIntroScrollListener = null;
-    try {
-      const alreadySeen = window.sessionStorage.getItem(INTRO_SESSION_KEY) === '1';
-      const hasHash = Boolean(window.location.hash);
-      if (alreadySeen || hasHash) {
-        showIntro = false;
-        document.documentElement.classList.add('intro-seen');
-        if (!hasHash && window.scrollY > 0) {
-          window.scrollTo({ top: 0, behavior: 'instant' });
-        }
-      } else {
-        showIntro = true;
-        window.sessionStorage.setItem(INTRO_SESSION_KEY, '1');
-
-        /* Begitu intro selesai terlewati ke atas, lepas dari alur agar y=0 berada tepat di Hero */
-        function onIntroScroll() {
-          if (!showIntro || !introEl) return;
-          if (introEl.getBoundingClientRect().bottom <= 2) {
-            collapseIntroSeamlessly();
-            window.removeEventListener('scroll', onIntroScroll);
-          }
-        }
-        window.addEventListener('scroll', onIntroScroll, { passive: true });
-        removeIntroScrollListener = () => window.removeEventListener('scroll', onIntroScroll);
+    const hasHash = Boolean(window.location.hash);
+    if (introDismissedThisLoad || hasHash) {
+      showIntro = false;
+      if (!hasHash && window.scrollY > 0) {
+        window.scrollTo({ top: 0, behavior: 'instant' });
       }
-    } catch {
+    } else {
       showIntro = true;
+      function onIntroScroll() {
+        if (!showIntro || !introEl) return;
+        if (introEl.getBoundingClientRect().bottom <= 2) {
+          collapseIntroSeamlessly();
+          window.removeEventListener('scroll', onIntroScroll);
+        }
+      }
+      window.addEventListener('scroll', onIntroScroll, { passive: true });
+      removeIntroScrollListener = () => window.removeEventListener('scroll', onIntroScroll);
     }
 
     if (prefersReduced || !jamBukaScrollEl) {
@@ -276,7 +266,7 @@
   />
 </svelte:head>
 
-<!-- LAYAR PEMBUKA KUTIPAN 100VH PER SESI (Comp 1.mp4 2:30 0:00–0:05) -->
+<!-- LAYAR PEMBUKA KUTIPAN 100VH SEKALI MASUK (beranda-06.svg) -->
 {#if showIntro}
   <!-- svelte-ignore a11y_click_events_have_key_events -->
   <!-- svelte-ignore a11y_no_noninteractive_element_interactions -->
@@ -580,7 +570,7 @@
         <svg
           class="jam-buka__arc-svg"
           viewBox="0 0 1920 760"
-          preserveAspectRatio="xMidYMid slice"
+          preserveAspectRatio="xMidYMid meet"
           aria-hidden="true"
         >
           <defs>
@@ -593,7 +583,7 @@
           <g fill="url(#skyCloud)">
             <!-- Kanan atas -->
             <path
-              transform="translate(0, -240)"
+              transform="translate(0, -210)"
               d="M1984.4,419.4c-12.9,0-25,3.7-35.2,10c-0.2-47.9-37.7-86.9-84.9-89.7c-16.2-36.8-52.9-62.5-95.7-62.5c-57.7,0-104.5,46.8-104.5,104.5c0,2.4,0.1,4.8,0.3,7.2c-3-0.4-6-0.6-9.1-0.6c-25.7,0-47.9,14.7-58.8,36.1c-7.8-3.2-16.4-5-25.4-5c-36.9,0-66.8,29.9-66.8,66.8s29.9,66.8,66.8,66.8c26.3,0,49.1-15.2,60-37.4c7.5,3,15.7,4.6,24.2,4.6c19,0,36.2-8.1,48.2-21c12,12.9,29.2,21,48.2,21c19.3,0,36.7-8.3,48.7-21.5c15.8,13.4,36.2,21.5,58.5,21.5c22.9,0,43.8-8.5,59.7-22.6c5.4,31.4,32.8,55.4,65.8,55.4c36.9,0,66.8-29.9,66.8-66.8S2021.2,419.4,1984.4,419.4z"
             />
             <!-- Kiri atas -->

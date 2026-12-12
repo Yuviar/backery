@@ -1,8 +1,8 @@
 /**
- * Aksi Svelte 5 untuk kemunculan section/kartu secara tenang, lambat, dan satu kali (once).
- * - Satu pemilik animasi per elemen.
- * - Tanpa menyembunyikan konten saat SSR/prerender atau bila JS/IntersectionObserver tidak berjalan.
- * - Menghormati prefers-reduced-motion.
+ * Aksi Svelte 5 untuk kemunculan section/kartu secara tenang, lambat, dan dua arah:
+ * - Muncul saat masuk viewport (scroll ke bawah).
+ * - Kembali tersembunyi saat keluar ke bawah viewport (scroll ke atas), lalu muncul lagi saat di-scroll ke bawah.
+ * - Menggunakan double-rAF agar animasi selalu ter-play ulang saat berpindah halaman.
  */
 
 export function reveal(node, options = {}) {
@@ -29,44 +29,39 @@ export function reveal(node, options = {}) {
     return {};
   }
 
-  /* Jika elemen sudah berada di atas atau sebagian besar sudah di dalam viewport, langsung tampil */
-  const rect = node.getBoundingClientRect();
-  if (rect.top < window.innerHeight * 0.92) {
-    return {};
-  }
-
   node.style.setProperty('--reveal-y', `${y}px`);
   node.style.setProperty('--reveal-x', `${x}px`);
   node.style.setProperty('--reveal-delay', `${delay}ms`);
   node.style.setProperty('--reveal-duration', `${duration}ms`);
   node.setAttribute('data-reveal', 'hidden');
 
-  let revealed = false;
+  let observer = null;
+  let raf1 = 0;
+  let raf2 = 0;
 
-  function show() {
-    if (revealed) return;
-    revealed = true;
-    node.setAttribute('data-reveal', 'shown');
-  }
-
-  const observer = new IntersectionObserver(
-    (entries) => {
-      for (const entry of entries) {
-        if (entry.isIntersecting || entry.boundingClientRect.top < window.innerHeight) {
-          show();
-          observer.unobserve(node);
-          break;
-        }
-      }
-    },
-    { threshold, rootMargin }
-  );
-
-  observer.observe(node);
+  raf1 = window.requestAnimationFrame(() => {
+    raf2 = window.requestAnimationFrame(() => {
+      observer = new IntersectionObserver(
+        (entries) => {
+          for (const entry of entries) {
+            if (entry.isIntersecting) {
+              node.setAttribute('data-reveal', 'shown');
+            } else if (entry.boundingClientRect.top > 0) {
+              node.setAttribute('data-reveal', 'hidden');
+            }
+          }
+        },
+        { threshold, rootMargin }
+      );
+      observer.observe(node);
+    });
+  });
 
   return {
     destroy() {
-      observer.disconnect();
+      if (raf1) window.cancelAnimationFrame(raf1);
+      if (raf2) window.cancelAnimationFrame(raf2);
+      observer?.disconnect();
     }
   };
 }
