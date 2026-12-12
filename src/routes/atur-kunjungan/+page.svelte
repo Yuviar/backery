@@ -2,6 +2,7 @@
   import { onMount } from 'svelte';
   import { slide } from 'svelte/transition';
   import PageHero from '$lib/components/PageHero.svelte';
+  import DomeShoulder from '$lib/components/DomeShoulder.svelte';
   import { reveal } from '$lib/actions/reveal.js';
   import { ALAMAT_RESMI, MAPS_URL, copyText } from '$lib/utils.js';
 
@@ -135,10 +136,11 @@
 </svelte:head>
 
 <!-- Transisi disc putih naik-mengembang dari Comp 1_2 & Comp 1 terbaru 0:48–0:50 -->
-<PageHero title="Atur Kunjungan" discWipe={true} floatDoodles={true} />
+<PageHero title="Atur Kunjungan" discWipe={false} floatDoodles={true} />
 
 <main id="konten-utama" class="rounded-sheet-bottom">
   <div class="dome-section rounded-sheet-bottom__inner">
+    <DomeShoulder color="#DCE9FC" />
     <img class="side-doodle side-doodle--tl doodle-drift-slow" src="/img/doodle-hijau.webp" alt="" loading="lazy" aria-hidden="true" />
     <img class="side-doodle side-doodle--tr doodle-drift-slow-alt" src="/img/doodle-hijau.webp" alt="" loading="lazy" aria-hidden="true" />
     <img class="side-doodle side-doodle--ml doodle-drift-slow" src="/img/doodle-hijau.webp" alt="" loading="lazy" aria-hidden="true" />
@@ -238,10 +240,17 @@
       </section>
     </div>
 
-    <!-- Aksen Daun Pisang Kiri & Kanan (fix design web-10.svg) -->
-    <div class="leaf-accents" aria-hidden="true">
-      <div class="leaf-accents__piece leaf-accents__piece--left"></div>
-      <div class="leaf-accents__piece leaf-accents__piece--right"></div>
+    <!-- Strip Daun Pisang dengan 5 Foto Kue Cut-out (sama dengan Tentang Kami) -->
+    <div class="banana-strip" aria-label="Ragam jajanan tradisional Kampung Kue di atas daun pisang">
+      <div class="banana-strip__band">
+        <div class="banana-strip__kue-row">
+          <img class="banana-strip__kue banana-strip__kue--top" src="/img/kue/kue-apem.webp" alt="Kue Apem tradisional" loading="lazy" />
+          <img class="banana-strip__kue banana-strip__kue--bottom" src="/img/kue/onde-onde.webp" alt="Onde-Onde wijen" loading="lazy" />
+          <img class="banana-strip__kue banana-strip__kue--top-wide" src="/img/kue/nagasari.webp" alt="Nagasari bungkus daun pisang" loading="lazy" />
+          <img class="banana-strip__kue banana-strip__kue--bottom" src="/img/kue/kue-tok.webp" alt="Kue Tok merah" loading="lazy" />
+          <img class="banana-strip__kue banana-strip__kue--top-wide" src="/img/kue/pastel.webp" alt="Pastel goreng isi sayur" loading="lazy" />
+        </div>
+      </div>
     </div>
 
     <div class="container">

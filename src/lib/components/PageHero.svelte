@@ -37,12 +37,12 @@
     <div class="page-hero__dome-wrap" aria-hidden="true">
       <svg
         class="page-hero__dome-svg"
-        viewBox="0 0 1920 260"
+        viewBox="0 0 1920 340"
         xmlns="http://www.w3.org/2000/svg"
       >
         <path
           fill="#FFFFFF"
-          d="M180,260 C340,85 620,18 960,18 C1300,18 1580,85 1740,260 L1920,260 L0,260 Z"
+          d="M227.1,340 A960,960 0 0,1 1692.9,340 Z"
         />
       </svg>
     </div>

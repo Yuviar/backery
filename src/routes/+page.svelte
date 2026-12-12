@@ -1,35 +1,30 @@
 <script>
   import { onMount } from 'svelte';
   import ScallopBar from '$lib/components/ScallopBar.svelte';
-  import DiscWipe from '$lib/components/DiscWipe.svelte';
   import { reveal } from '$lib/actions/reveal.js';
   import { MAPS_URL } from '$lib/utils.js';
-  import { showToast } from '$lib/toast.svelte.js';
 
   const wartaList = [
     {
       img: '/img/berita-1.webp',
       alt: 'Pembeli dan pelajar memilih aneka kue di lapak warga Kampung Kue Rungkut Lor',
-      title: 'Kampung Kue Rungkut Lor: Dari PHK, Lahirlah Ribuan Kue yang Menghidupi Warga'
+      title: 'Kampung Kue Rungkut Lor: Dari PHK, Lahirlah Ribuan Kue yang Menghidupi Warga',
+      url: 'https://kumparan.com/aulia-khairunnisa-1796291632106577205/kampung-kue-rungkut-lor-dari-phk-lahirlah-ribuan-kue-yang-menghidupi-warga-28h2DspHgmp'
     },
     {
       img: '/img/berita-2.webp',
       alt: 'Gapura masuk Kampung Kue di Jl. Rungkut Lor Gg. II Surabaya',
-      title: 'Kampung Kue Rungkut jadi wadah pemberdayaan perempuan di Surabaya'
+      title: 'Kampung Kue Rungkut jadi wadah pemberdayaan perempuan di Surabaya',
+      url: 'https://jatim.antaranews.com/berita/1060387/kampung-kue-rungkut-jadi-wadah-pemberdayaan-perempuan-di-surabaya'
     },
     {
       img: '/img/berita-3.webp',
       alt: 'Suasana ramai Pasar Takjil di sepanjang jalan Kampung Kue saat Ramadan',
       title:
-        'Semarak Pasar Takjil di Kampung Kue Surabaya, Gandeng Ratusan Pedagang dari 6 Kelurahan'
+        'Semarak Pasar Takjil di Kampung Kue Surabaya, Gandeng Ratusan Pedagang dari 6 Kelurahan',
+      url: 'https://surabaya.kompas.com/read/2026/02/19/225010278/semarak-pasar-takjil-di-kampung-kue-surabaya-gandeng-ratusan-pedagang-dari'
     }
   ];
-
-  function handlePendingNews(title) {
-    showToast(
-      `Tautan artikel lengkap untuk "${title}" sedang menunggu URL resmi dari pengelola Kampung Kue.`
-    );
-  }
 
   /* Evaluasi titik di sepanjang kurva cubic Bezier busur Jam Buka (Comp 1.mp4 2:30 0:38-0:43) */
   function cubicBezierPoint(t, p0, p1, p2, p3) {
@@ -44,21 +39,53 @@
     };
   }
 
-  /* Kurva kanan: naik dari kanan bawah ke puncak busur (960, 118) */
+  /* Kurva kanan: dari kanan bawah (u=1) ke puncak busur (u=0) */
   const ARC_RIGHT = [
-    { x: 1930, y: 695 },
-    { x: 1680, y: 260 },
-    { x: 1340, y: 118 },
-    { x: 960, y: 118 }
+    { x: 1930, y: 710 },
+    { x: 1680, y: 295 },
+    { x: 1340, y: 158 },
+    { x: 960, y: 158 }
   ];
 
-  /* Kurva kiri: bergeser dari puncak (960, 118) menuju lereng kiri busur */
+  /* Kurva kiri: dari puncak busur (u=0) ke lereng kiri (u=-1) */
   const ARC_LEFT = [
-    { x: 960, y: 118 },
-    { x: 580, y: 118 },
-    { x: 240, y: 260 },
-    { x: -10, y: 695 }
+    { x: 960, y: 158 },
+    { x: 580, y: 158 },
+    { x: 240, y: 295 },
+    { x: -10, y: 710 }
   ];
+
+  function arcPointAt(u) {
+    const clamped = Math.max(-1, Math.min(1, u));
+    if (clamped <= 0) {
+      return cubicBezierPoint(-clamped, ARC_LEFT[0], ARC_LEFT[1], ARC_LEFT[2], ARC_LEFT[3]);
+    }
+    return cubicBezierPoint(1 - clamped, ARC_RIGHT[0], ARC_RIGHT[1], ARC_RIGHT[2], ARC_RIGHT[3]);
+  }
+
+  function clamp01(v) {
+    return Math.max(0, Math.min(1, v));
+  }
+
+  function smoothstep(edge0, edge1, x) {
+    const t = clamp01((x - edge0) / (edge1 - edge0));
+    return t * t * (3 - 2 * t);
+  }
+
+  function lerpChannel(a, b, t) {
+    return Math.round(a + (b - a) * t);
+  }
+
+  function lerpRgb(c1, c2, t) {
+    return `rgb(${lerpChannel(c1[0], c2[0], t)}, ${lerpChannel(c1[1], c2[1], t)}, ${lerpChannel(c1[2], c2[2], t)})`;
+  }
+
+  /* Bintang matahari 12-sudut untuk ikon 09:30 */
+  const SUN_POINTS = Array.from({ length: 24 }, (_, i) => {
+    const angle = (i * Math.PI) / 12 - Math.PI / 2;
+    const r = i % 2 === 0 ? 122 : 90;
+    return `${(Math.cos(angle) * r).toFixed(1)},${(Math.sin(angle) * r).toFixed(1)}`;
+  }).join(' ');
 
   const INTRO_SESSION_KEY = 'kampungkue_intro_seen';
 
@@ -126,21 +153,46 @@
     }
   }
 
-  let jamBukaEl = $state(null);
-  /* Nilai default 1 agar pada SSR & prefers-reduced-motion lingkaran 06:00 langsung berada di puncak busur */
-  let arcProgress = $state(1);
+  let jamBukaScrollEl = $state(null);
+  let jamProgress = $state(0);
 
-  /* Posisi lingkaran 06:00 berjalan dari lereng kanan (t=0.38) menuju puncak (t=1.0) */
-  let sunPos = $derived.by(() => {
-    const t = 0.38 + arcProgress * 0.62;
-    return cubicBezierPoint(t, ARC_RIGHT[0], ARC_RIGHT[1], ARC_RIGHT[2], ARC_RIGHT[3]);
+  let p1 = $derived(smoothstep(0.08, 0.44, jamProgress));
+  let p2 = $derived(smoothstep(0.56, 0.92, jamProgress));
+
+  let pos0330 = $derived(arcPointAt(-p1 * 0.92));
+  let op0330 = $derived(1 - smoothstep(0.22, 0.86, p1));
+
+  let pos0600 = $derived(arcPointAt((1 - p1) * 0.92 - p2 * 0.92));
+  let op0600 = $derived(smoothstep(0.14, 0.68, p1) * (1 - smoothstep(0.22, 0.86, p2)));
+
+  let pos0930 = $derived(arcPointAt((1 - p2) * 0.92));
+  let op0930 = $derived(smoothstep(0.14, 0.68, p2));
+
+  let skyBg = $derived.by(() => {
+    const top = lerpRgb([46, 26, 71], [45, 110, 224], p1);
+    const mid = lerpRgb([46, 26, 71], [69, 136, 240], p1);
+    const bot = lerpRgb([46, 26, 71], [124, 172, 240], p1);
+    return `linear-gradient(180deg, ${top} 0%, ${mid} 56%, ${bot} 100%)`;
   });
 
-  /* Posisi lingkaran 03:30 bergeser lembut dari puncak kiri (t=0.14) ke lereng kiri (t=0.46) */
-  let dawnPos = $derived.by(() => {
-    const t = 0.14 + arcProgress * 0.32;
-    return cubicBezierPoint(t, ARC_LEFT[0], ARC_LEFT[1], ARC_LEFT[2], ARC_LEFT[3]);
-  });
+  let cloudFadeColor = $derived(lerpRgb([46, 26, 71], [106, 162, 240], p1));
+
+  const JAM_STAGES = [
+    {
+      status: 'Mulai Buka',
+      sub: 'Pembeli mulai datang terutama para pengulak'
+    },
+    {
+      status: 'Waktu Ramai',
+      sub: 'Pembeli pegawai, orang tua yang mengantar anak sekolah dan mahasiswa yang melakukan riset'
+    },
+    {
+      status: 'Mulai Tutup',
+      sub: 'kue sudah mulai habis pembeli mulai sepi pedagang mulai menutup kedainya'
+    }
+  ];
+
+  let activeJamStage = $derived(jamProgress < 0.3 ? 0 : jamProgress < 0.72 ? 1 : 2);
 
   onMount(() => {
     const prefersReduced =
@@ -177,63 +229,39 @@
       showIntro = true;
     }
 
-    if (prefersReduced || !jamBukaEl || typeof IntersectionObserver === 'undefined') {
-      arcProgress = 1;
+    if (prefersReduced || !jamBukaScrollEl) {
+      jamProgress = prefersReduced ? 0.5 : 0;
       return () => {
         removeIntroScrollListener?.();
       };
     }
 
-    const rect = jamBukaEl.getBoundingClientRect();
-    /* Hanya mulai dari t=0 jika section masih di bawah layar saat pertama muat */
-    if (rect.top > window.innerHeight * 0.88) {
-      arcProgress = 0;
-    } else {
-      arcProgress = 1;
-      return () => {
-        removeIntroScrollListener?.();
-      };
+    let jamRafId = 0;
+
+    function updateJamProgress() {
+      jamRafId = 0;
+      if (!jamBukaScrollEl) return;
+      const rect = jamBukaScrollEl.getBoundingClientRect();
+      const scrollable = Math.max(1, jamBukaScrollEl.offsetHeight - window.innerHeight);
+      jamProgress = clamp01(-rect.top / scrollable);
     }
 
-    let rafId = 0;
-    let started = false;
+    function onJamScroll() {
+      if (!jamRafId) {
+        jamRafId = window.requestAnimationFrame(updateJamProgress);
+      }
+    }
 
-    const observer = new IntersectionObserver(
-      (entries) => {
-        for (const entry of entries) {
-          if (entry.isIntersecting && !started) {
-            started = true;
-            observer.unobserve(jamBukaEl);
-            const startTime = performance.now();
-            const duration = 2300;
-
-            function step(now) {
-              const elapsed = Math.min(1, (now - startTime) / duration);
-              /* Cubic ease-out yang tenang dan lambat */
-              arcProgress = 1 - Math.pow(1 - elapsed, 3);
-              if (elapsed < 1) {
-                rafId = window.requestAnimationFrame(step);
-              } else {
-                arcProgress = 1;
-                rafId = 0;
-              }
-            }
-
-            rafId = window.requestAnimationFrame(step);
-            break;
-          }
-        }
-      },
-      { threshold: 0.18 }
-    );
-
-    observer.observe(jamBukaEl);
+    updateJamProgress();
+    window.addEventListener('scroll', onJamScroll, { passive: true });
+    window.addEventListener('resize', onJamScroll, { passive: true });
 
     return () => {
       removeIntroScrollListener?.();
       if (introScrollRaf) window.cancelAnimationFrame(introScrollRaf);
-      observer.disconnect();
-      if (rafId) window.cancelAnimationFrame(rafId);
+      window.removeEventListener('scroll', onJamScroll);
+      window.removeEventListener('resize', onJamScroll);
+      if (jamRafId) window.cancelAnimationFrame(jamRafId);
     };
   });
 </script>
@@ -380,19 +408,24 @@
       </g>
       <path
         fill="#FFFFFF"
-        d="M170,620 C310,335 615,220 960,220 C1305,220 1610,335 1750,620 L1920,620 L0,620 Z"
+        d="M180.3,620 A960,960 0 0,1 1739.7,620 Z"
       />
     </svg>
-    <!-- Disc putih naik-mengembang menyambung Hero ke Tentang (Comp 1.mp4 2:30 0:12–0:14) -->
-    <div class="hero__disc-overlay">
-      <DiscWipe />
-    </div>
   </div>
 </header>
 
 <main id="konten-utama">
-  <!-- KUBAH PUTIH: Tentang, Statistik, Strip Daun Pisang, Pendiri, Linimasa (fix design web-01.svg) -->
+  <!-- KUBAH PUTIH: Tentang, Statistik, Strip Daun Pisang, Pendiri, Linimasa (beranda-01.svg) -->
   <div class="dome-section">
+    <svg
+      class="dome-top-shoulder"
+      viewBox="0 0 1920 560"
+      xmlns="http://www.w3.org/2000/svg"
+      aria-hidden="true"
+    >
+      <path fill="#F0607F" d="M0,0 L180.3,0 A960,960 0 0,0 0,560 Z" />
+      <path fill="#F0607F" d="M1920,0 L1739.7,0 A960,960 0 0,1 1920,560 Z" />
+    </svg>
     <img class="side-doodle side-doodle--tl doodle-drift-slow" src="/img/doodle-hijau.webp" alt="" loading="lazy" aria-hidden="true" />
     <img class="side-doodle side-doodle--tr doodle-drift-slow-alt" src="/img/doodle-hijau.webp" alt="" loading="lazy" aria-hidden="true" />
     <img class="side-doodle side-doodle--ml doodle-drift-slow" src="/img/doodle-hijau.webp" alt="" loading="lazy" aria-hidden="true" />
@@ -455,9 +488,9 @@
         <div class="banana-strip__kue-row">
           <img class="banana-strip__kue banana-strip__kue--top" src="/img/kue/kue-apem.webp" alt="Kue Apem tradisional" loading="lazy" />
           <img class="banana-strip__kue banana-strip__kue--bottom" src="/img/kue/onde-onde.webp" alt="Onde-Onde wijen" loading="lazy" />
-          <img class="banana-strip__kue banana-strip__kue--top" src="/img/kue/nagasari.webp" alt="Nagasari bungkus daun pisang" loading="lazy" />
+          <img class="banana-strip__kue banana-strip__kue--top-wide" src="/img/kue/nagasari.webp" alt="Nagasari bungkus daun pisang" loading="lazy" />
           <img class="banana-strip__kue banana-strip__kue--bottom" src="/img/kue/kue-tok.webp" alt="Kue Tok merah" loading="lazy" />
-          <img class="banana-strip__kue banana-strip__kue--top" src="/img/kue/pastel.webp" alt="Pastel goreng isi sayur" loading="lazy" />
+          <img class="banana-strip__kue banana-strip__kue--top-wide" src="/img/kue/pastel.webp" alt="Pastel goreng isi sayur" loading="lazy" />
         </div>
       </div>
     </div>
@@ -531,112 +564,139 @@
     </svg>
   </div>
 
-  <!-- JAM BUKA BUSUR MATAHARI DI LANGIT BIRU BERAWAN (Comp 1.mp4 2:30 0:36–0:44 & fix design web-03.svg) -->
-  <section
-    bind:this={jamBukaEl}
-    class="jam-buka jam-buka--sky on-dark"
-    id="jam-buka"
-    aria-labelledby="judul-jam-buka"
-  >
-    <h2 class="sr-only" id="judul-jam-buka">Jam Buka Kampung Kue</h2>
-    <p class="jam-buka__lead" use:reveal={{ y: 20, duration: 780 }}>
-      Jam buka kampung kue<br />mulai dari jam 03.00 dini hari hingga 09.00 pagi
-    </p>
+  <!-- JAM BUKA STICKY SCROLL-LOCKED 03:30 -> 06:00 -> 09:30 (beranda-03.svg) -->
+  <div class="jam-buka-scroll" bind:this={jamBukaScrollEl} id="jam-buka">
+    <section
+      class="jam-buka jam-buka--sky on-dark"
+      style="background: {skyBg};"
+      aria-labelledby="judul-jam-buka"
+    >
+      <h2 class="sr-only" id="judul-jam-buka">Jam Buka Kampung Kue</h2>
+      <p class="jam-buka__lead">
+        Jam buka kampung kue<br />mulai dari jam 03.00 dini hari hingga 09.00 pagi
+      </p>
 
-    <div class="jam-buka__arc-stage">
-      <svg
-        class="jam-buka__arc-svg"
-        viewBox="0 0 1920 760"
-        preserveAspectRatio="xMidYMin slice"
-        aria-hidden="true"
-      >
-        <defs>
-          <linearGradient id="skyCloud" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="10%" stop-color="#FFFFFF" stop-opacity="0.92" />
-            <stop offset="88%" stop-color="#6AA2F0" stop-opacity="0" />
-          </linearGradient>
-        </defs>
-        <!-- Awan lembut di langit biru pagi -->
-        <g fill="url(#skyCloud)">
-          <path d="M-20,250 c30,-48 110,-60 155,-18 c35,-30 96,-14 114,24 c42,-8 78,24 72,62 H-60 Z" />
-          <path d="M1610,165 c35,-56 128,-66 178,-18 c32,-24 94,-10 112,30 c34,-4 60,20 60,55 H1560 Z" />
-          <path d="M120,460 c35,-58 130,-74 185,-22 c42,-34 115,-14 134,34 c48,-8 92,26 84,74 H60 Z" />
-          <path d="M1280,455 c40,-62 140,-76 198,-22 c38,-32 110,-16 132,30 c46,-8 88,24 84,74 H1220 Z" />
-        </g>
+      <div class="jam-buka__arc-stage">
+        <svg
+          class="jam-buka__arc-svg"
+          viewBox="0 0 1920 760"
+          preserveAspectRatio="xMidYMid slice"
+          aria-hidden="true"
+        >
+          <defs>
+            <linearGradient id="skyCloud" x1="0" y1="0" x2="0" y2="0.85">
+              <stop offset="18%" stop-color="#FFFFFF" stop-opacity="0.96" />
+              <stop offset="88%" stop-color="#FFFFFF" stop-opacity="0" />
+            </linearGradient>
+          </defs>
+          <!-- Awan beranda-03.svg -->
+          <g fill="url(#skyCloud)">
+            <!-- Kanan atas -->
+            <path
+              transform="translate(0, -240)"
+              d="M1984.4,419.4c-12.9,0-25,3.7-35.2,10c-0.2-47.9-37.7-86.9-84.9-89.7c-16.2-36.8-52.9-62.5-95.7-62.5c-57.7,0-104.5,46.8-104.5,104.5c0,2.4,0.1,4.8,0.3,7.2c-3-0.4-6-0.6-9.1-0.6c-25.7,0-47.9,14.7-58.8,36.1c-7.8-3.2-16.4-5-25.4-5c-36.9,0-66.8,29.9-66.8,66.8s29.9,66.8,66.8,66.8c26.3,0,49.1-15.2,60-37.4c7.5,3,15.7,4.6,24.2,4.6c19,0,36.2-8.1,48.2-21c12,12.9,29.2,21,48.2,21c19.3,0,36.7-8.3,48.7-21.5c15.8,13.4,36.2,21.5,58.5,21.5c22.9,0,43.8-8.5,59.7-22.6c5.4,31.4,32.8,55.4,65.8,55.4c36.9,0,66.8-29.9,66.8-66.8S2021.2,419.4,1984.4,419.4z"
+            />
+            <!-- Kiri atas -->
+            <path
+              transform="translate(0, -245)"
+              d="M-14.1,542.5c12.9,0,25,3.7,35.2,10c0.2-47.9,37.7-86.9,84.9-89.7c16.2-36.8,52.9-62.5,95.7-62.5c57.7,0,104.5,46.8,104.5,104.5c0,2.4-0.1,4.8-0.3,7.2c3-0.4,6-0.6,9.1-0.6c25.7,0,47.9,14.7,58.8,36.1c7.8-3.2,16.4-5,25.4-5c36.9,0,66.8,29.9,66.8,66.8S436.2,676,399.3,676c-26.3,0-49.1-15.2-60-37.4c-7.5,3-15.7,4.6-24.2,4.6c-19,0-36.2-8.1-48.2-21c-12,12.9-29.2,21-48.2,21c-19.3,0-36.7-8.3-48.7-21.5c-15.8,13.4-36.2,21.5-58.5,21.5c-22.9,0-43.8-8.5-59.7-22.6C46.3,652.1,18.9,676-14.1,676c-36.9,0-66.8-29.9-66.8-66.8S-51,542.5-14.1,542.5z"
+            />
+            <!-- Kanan bawah -->
+            <path
+              transform="translate(0, -455)"
+              d="M1696.4,1089.8c-12.9,0-25,3.7-35.2,10c-0.2-47.9-37.7-86.9-84.9-89.7c-16.2-36.8-52.9-62.5-95.7-62.5c-57.7,0-104.5,46.8-104.5,104.5c0,2.4,0.1,4.8,0.3,7.2c-3-0.4-6-0.6-9.1-0.6c-25.7,0-47.9,14.7-58.8,36.1c-7.8-3.2-16.4-5-25.4-5c-36.9,0-66.8,29.9-66.8,66.8s29.9,66.8,66.8,66.8c26.3,0,49.1-15.2,60-37.4c7.5,3,15.7,4.6,24.2,4.6c19,0,36.2-8.1,48.2-21c12,12.9,29.2,21,48.2,21c19.3,0,36.7-8.3,48.7-21.5c15.8,13.4,36.2,21.5,58.5,21.5c22.9,0,43.8-8.5,59.7-22.6c5.4,31.4,32.8,55.4,65.8,55.4c36.9,0,66.8-29.9,66.8-66.8S1733.3,1089.8,1696.4,1089.8z"
+            />
+            <!-- Kiri bawah -->
+            <path
+              transform="translate(0, -560)"
+              d="M303,1127.1c12.9,0,25,3.7,35.2,10c0.2-47.9,37.7-86.9,84.9-89.7c16.2-36.8,52.9-62.5,95.7-62.5c57.7,0,104.5,46.8,104.5,104.5c0,2.4-0.1,4.8-0.3,7.2c3-0.4,6-0.6,9.1-0.6c25.7,0,47.9,14.7,58.8,36.1c7.8-3.2,16.4-5,25.4-5c36.9,0,66.8,29.9,66.8,66.8s-29.9,66.8-66.8,66.8c-26.3,0-49.1-15.2-60-37.4c-7.5,3-15.7,4.6-24.2,4.6c-19,0-36.2-8.1-48.2-21c-12,12.9-29.2,21-48.2,21c-19.3,0-36.7-8.3-48.7-21.5c-15.8,13.4-36.2,21.5-58.5,21.5c-22.9,0-43.8-8.5-59.7-22.6c-5.4,31.4-32.8,55.4-65.8,55.4c-36.9,0-66.8-29.9-66.8-66.8S266.1,1127.1,303,1127.1z"
+            />
+          </g>
 
-        <!-- Lintasan busur putih -->
-        <path
-          fill="none"
-          stroke="#FFFFFF"
-          stroke-width="11"
-          d="M-10,695 C240,260 580,118 960,118 C1340,118 1680,260 1930,695"
-        />
-
-        <!-- Penanda 03:30 (Mulai Buka, mempertahankan kejanggalan design asli client 03:30 di lereng kiri busur seperti frame 0:38) -->
-        <g class="jam-buka__dawn-group" transform="translate({dawnPos.x.toFixed(1)}, {dawnPos.y.toFixed(1)})">
-          <circle cx="0" cy="0" r="76" fill="#2E1A47" fill-opacity="0.92" stroke="#FFFFFF" stroke-width="5" />
-          <text
-            x="0"
-            y="10"
-            text-anchor="middle"
-            fill="#FFFFFF"
-            font-family="'Noto Serif Condensed', Georgia, serif"
-            font-style="italic"
-            font-weight="700"
-            font-size="40"
-          >
-            03:30
-          </text>
-          <text
-            x="0"
-            y="106"
-            text-anchor="middle"
-            fill="#FFFFFF"
-            fill-opacity="0.92"
-            font-family="'Google Sans', sans-serif"
-            font-weight="600"
-            font-size="24"
-          >
-            Mulai Buka
-          </text>
-        </g>
-
-        <!-- Lingkaran 06:00 berjalan mengikuti busur putih saat section masuk layar (Comp 1.mp4 2:30 0:38–0:41) -->
-        <g class="jam-buka__sun-group" transform="translate({sunPos.x.toFixed(1)}, {sunPos.y.toFixed(1)})">
-          <circle cx="0" cy="0" r="118" fill="#FFFFFF" />
+          <!-- Lintasan busur putih -->
           <path
-            fill="#F4B71C"
-            fill-opacity="0.22"
-            d="M0,-106 A106,106 0 1,1 0,106 A106,106 0 1,1 0,-106 Z"
+            fill="none"
+            stroke="#FFFFFF"
+            stroke-width="10"
+            d="M-10,710 C240,295 580,158 960,158 C1340,158 1680,295 1930,710"
           />
-          <circle cx="0" cy="0" r="102" fill="#FFFFFF" stroke="#F4B71C" stroke-width="6" />
-          <text
-            x="0"
-            y="16"
-            text-anchor="middle"
-            fill="#2E1A47"
-            font-family="'Noto Serif Condensed', Georgia, serif"
-            font-style="italic"
-            font-weight="700"
-            font-size="56"
-          >
-            06:00
-          </text>
-        </g>
-      </svg>
 
-      <!-- Konten teks aksesibel di bawah busur -->
-      <div class="jam-buka__caption">
-        <p class="jam-buka__status">Waktu Ramai</p>
-        <p class="jam-buka__sub">
-          Pembeli pegawai, orang tua yang mengantar anak sekolah dan mahasiswa yang melakukan riset
-        </p>
-        <p class="jam-buka__dawn-note">
-          Mulai buka pukul <strong>03:30</strong> untuk para pengulak, lalu memasuki waktu ramai pukul <strong>06:00</strong>.
-        </p>
+          <!-- Tahap 1: 03:30 Bulan Purnama Putih (Mulai Buka) -->
+          <g
+            transform="translate({pos0330.x.toFixed(1)}, {pos0330.y.toFixed(1)})"
+            opacity={op0330.toFixed(3)}
+          >
+            <circle cx="0" cy="0" r="100" fill="#FFFFFF" />
+            <text
+              x="0"
+              y="16"
+              text-anchor="middle"
+              fill="#7CACF0"
+              font-family="'Noto Serif Condensed', Georgia, serif"
+              font-style="italic"
+              font-weight="700"
+              font-size="48"
+            >
+              03:30
+            </text>
+          </g>
+
+          <!-- Tahap 2: 06:00 Bulan Sabit Biru (Waktu Ramai, persis beranda-03.svg) -->
+          <g
+            transform="translate({pos0600.x.toFixed(1)}, {pos0600.y.toFixed(1)})"
+            opacity={op0600.toFixed(3)}
+          >
+            <path
+              fill="#7CACF0"
+              d="M-84.3,-64.2 A106,106 0 1,0 84.3,-64.2 A106,106 0 0,1 -84.3,-64.2 Z"
+            />
+            <text
+              x="0"
+              y="22"
+              text-anchor="middle"
+              fill="#FFFFFF"
+              font-family="'Noto Serif Condensed', Georgia, serif"
+              font-style="italic"
+              font-weight="700"
+              font-size="48"
+            >
+              06:00
+            </text>
+          </g>
+
+          <!-- Tahap 3: 09:30 Matahari Kuning (Mulai Tutup) -->
+          <g
+            transform="translate({pos0930.x.toFixed(1)}, {pos0930.y.toFixed(1)})"
+            opacity={op0930.toFixed(3)}
+          >
+            <polygon points={SUN_POINTS} fill="#F4B71C" />
+            <text
+              x="0"
+              y="16"
+              text-anchor="middle"
+              fill="#FFFFFF"
+              font-family="'Noto Serif Condensed', Georgia, serif"
+              font-style="italic"
+              font-weight="700"
+              font-size="46"
+            >
+              09:30
+            </text>
+          </g>
+        </svg>
+
+        <!-- Konten teks di bawah busur mengikuti tahap scroll aktif -->
+        <div class="jam-buka__caption">
+          {#key activeJamStage}
+            <div class="jam-buka__caption-inner">
+              <p class="jam-buka__status">{JAM_STAGES[activeJamStage].status}</p>
+              <p class="jam-buka__sub">{JAM_STAGES[activeJamStage].sub}</p>
+            </div>
+          {/key}
+        </div>
       </div>
-    </div>
-  </section>
+    </section>
+  </div>
 
   <!-- KABAR KEGIATAN & KABAR WARTA (Comp 1.mp4 2:30 0:46–0:52 & fix design web-05.svg + 04.svg) -->
   <div class="rounded-sheet-top rounded-sheet-top--sky">
@@ -693,14 +753,14 @@
                 </div>
                 <h3 class="warta-card__title">{item.title}</h3>
                 <div class="warta-card__foot">
-                  <!-- Tautan tujuan berita menunggu daftar URL resmi client (prd.md §4.1 & §8.6) -->
-                  <button
+                  <a
                     class="warta-card__btn"
-                    type="button"
-                    onclick={() => handlePendingNews(item.title)}
+                    href={item.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
                   >
                     Selengkapnya
-                  </button>
+                  </a>
                 </div>
               </article>
             {/each}

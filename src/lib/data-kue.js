@@ -73,9 +73,8 @@ export const KAMPUNG_KUE_DATA = [
       'Kue kukus berbahan tepung ketan berwarna merah mengilap dengan motif cetakan klasik dan isian kacang hijau halus.'
   },
   {
-    slug: 'lumpia-1',
-    nama: 'Lumpia',
-    /* Catatan: gambar kue lapis legit ini berlabel "Lumpia" pada design client (fix design web-08.svg). */
+    slug: 'kue-lapis-surabaya',
+    nama: 'Kue Lapis Surabaya',
     kategori: ['basah', 'kering'],
     foto: '/img/kue/lumpia-lapis.webp',
     deskripsi:

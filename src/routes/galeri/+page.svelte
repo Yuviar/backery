@@ -1,6 +1,48 @@
 <script>
+  import { onMount } from 'svelte';
   import PageHero from '$lib/components/PageHero.svelte';
-  import { reveal } from '$lib/actions/reveal.js';
+  import DomeShoulder from '$lib/components/DomeShoulder.svelte';
+
+  let prefersReduced = $state(false);
+  let revealed = $state({});
+
+  function popOutOnScroll(node, key) {
+    if (prefersReduced || typeof IntersectionObserver === 'undefined') {
+      revealed[key] = true;
+      return {};
+    }
+
+    const rect = node.getBoundingClientRect();
+    if (rect.top < window.innerHeight * 0.92) {
+      revealed[key] = true;
+      return {};
+    }
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) {
+            revealed[key] = true;
+            observer.disconnect();
+            break;
+          }
+        }
+      },
+      { threshold: 0.14, rootMargin: '0px 0px -30px 0px' }
+    );
+
+    observer.observe(node);
+
+    return {
+      destroy() {
+        observer.disconnect();
+      }
+    };
+  }
+
+  onMount(() => {
+    prefersReduced = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false;
+  });
 
   const galeriKecil = [
     {
@@ -34,6 +76,7 @@
 
 <main id="konten-utama" class="rounded-sheet-bottom">
   <div class="dome-section rounded-sheet-bottom__inner">
+    <DomeShoulder color="#DCE9FC" />
     <img class="side-doodle side-doodle--ml" src="/img/doodle-hijau.webp" alt="" loading="lazy" aria-hidden="true" />
     <img class="side-doodle side-doodle--mr" src="/img/doodle-hijau.webp" alt="" loading="lazy" aria-hidden="true" />
 
@@ -42,9 +85,14 @@
         <a class="btn btn--kuning" href="/atur-kunjungan">Atur Kunjungan</a>
       </div>
 
-      <!-- Foto masuk berurutan lembut: 1 besar dulu, lalu 4 kecil (tanpa animasi khusus lain) -->
+      <!-- Foto masuk dari dalam menjorok keluar secara berurutan (sama dengan animasi Jenis Kue) -->
       <section class="gallery-section" aria-label="Dokumentasi suasana Kampung Kue">
-        <figure class="gallery-hero-figure" use:reveal={{ y: 22, delay: 0, duration: 780 }}>
+        <figure
+          class="gallery-hero-figure"
+          class:is-revealed={Boolean(revealed['hero'])}
+          style="--reveal-delay: 0ms;"
+          use:popOutOnScroll={'hero'}
+        >
           <img
             src="/img/galeri-1.webp"
             alt="Suasana transaksi pasar dini hari di lapak Kampung Kue Rungkut Lor Gg. II dengan keranjang penuh kue basah dan jajanan pasar"
@@ -53,7 +101,12 @@
 
         <div class="gallery-grid">
           {#each galeriKecil as foto, idx (foto.src)}
-            <figure class="gallery-figure" use:reveal={{ y: 22, delay: 130 + idx * 120, duration: 760 }}>
+            <figure
+              class="gallery-figure"
+              class:is-revealed={Boolean(revealed[foto.src])}
+              style="--reveal-delay: {(idx % 2) * 180}ms;"
+              use:popOutOnScroll={foto.src}
+            >
               <img src={foto.src} alt={foto.alt} loading="lazy" />
             </figure>
           {/each}

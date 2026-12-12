@@ -1,5 +1,6 @@
 <script>
   import PageHero from '$lib/components/PageHero.svelte';
+  import DomeShoulder from '$lib/components/DomeShoulder.svelte';
   import KatalogKue from '$lib/components/KatalogKue.svelte';
 </script>
 
@@ -15,6 +16,7 @@
 <PageHero title="Jenis Kue" discWipe={false} floatDoodles={false} animateTitle={false} />
 
 <main id="konten-utama" class="dome-section">
+  <DomeShoulder color="#DCE9FC" />
   <section class="katalog-intro" aria-labelledby="judul-katalog">
     <h2 class="katalog-intro__title" id="judul-katalog">Ada 70+ Varian Kue.</h2>
   </section>

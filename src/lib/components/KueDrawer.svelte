@@ -1,5 +1,5 @@
 <script>
-  import { fade, fly, scale } from 'svelte/transition';
+  import { fade, fly } from 'svelte/transition';
   import { cubicOut } from 'svelte/easing';
   import { KATEGORI_LABEL_MAP } from '$lib/data-kue.js';
   import { copyText } from '$lib/utils.js';
@@ -17,7 +17,7 @@
     'kue-cung-cung': ['kerucut gulung', 'krim vla manis'],
     nagasari: ['pisang manis', 'daun pisang'],
     'kue-tok': ['tepung ketan', 'kacang hijau halus'],
-    'lumpia-1': ['berlapis', 'rempah hangat'],
+    'kue-lapis-surabaya': ['berlapis', 'rempah hangat'],
     klepon: ['beraroma pandan', 'gula merah', 'kelapa parut'],
     'putu-ayu': ['bernuansa pandan', 'kelapa parut gurih'],
     'dadar-gulung': ['unti kelapa parut manis', 'lembut dan legit'],
@@ -90,7 +90,7 @@
     role="dialog"
     aria-modal="true"
     aria-labelledby="kue-drawer-title"
-    transition:fly={{ x: -460, duration: 380, easing: cubicOut, opacity: 1 }}
+    transition:fly={{ x: -460, duration: 540, easing: cubicOut, opacity: 1 }}
   >
     <!-- Bingkai aksen doodle hijau seperti panel Onde-Onde di Comp 1_2 (0:28–0:44) -->
     <img
@@ -106,19 +106,16 @@
       aria-hidden="true"
     />
 
-    <div class="kue-drawer__head">
-      <span class="kue-drawer__label">Detail Kue</span>
-      <button
-        bind:this={closeBtn}
-        class="kue-drawer__close"
-        id="kue-drawer-close"
-        type="button"
-        aria-label="Tutup detail kue"
-        onclick={() => onclose?.()}
-      >
-        &times;
-      </button>
-    </div>
+    <button
+      bind:this={closeBtn}
+      class="kue-drawer__close"
+      id="kue-drawer-close"
+      type="button"
+      aria-label="Tutup detail kue"
+      onclick={() => onclose?.()}
+    >
+      &times;
+    </button>
 
     {#key kue.slug}
       <div class="kue-drawer__body">
@@ -128,7 +125,6 @@
             id="kue-drawer-img"
             src={kue.foto}
             alt="Foto {kue.nama} khas Kampung Kue"
-            in:scale={{ start: 0.84, duration: 360, easing: cubicOut }}
           />
         </div>
 
