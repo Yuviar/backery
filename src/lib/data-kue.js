@@ -76,9 +76,9 @@ export const KAMPUNG_KUE_DATA = [
     slug: 'kue-lapis-surabaya',
     nama: 'Kue Lapis Surabaya',
     kategori: ['basah', 'kering'],
-    foto: '/img/kue/lumpia-lapis.webp',
+    foto: '/img/kue/kue-lapis-surabaya.webp',
     deskripsi:
-      'Jajanan tradisional berlapis yang dipanggang bertahap dengan cita rasa manis lembut dan aroma rempah hangat.'
+      'Kue bolu klasik tiga lapis berwarna kuning dan cokelat dengan olesan selai manis serta tekstur lembut dan aroma mentega yang khas.'
   },
   {
     slug: 'klepon',

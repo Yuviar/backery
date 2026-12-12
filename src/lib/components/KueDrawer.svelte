@@ -17,7 +17,7 @@
     'kue-cung-cung': ['kerucut gulung', 'krim vla manis'],
     nagasari: ['pisang manis', 'daun pisang'],
     'kue-tok': ['tepung ketan', 'kacang hijau halus'],
-    'kue-lapis-surabaya': ['berlapis', 'rempah hangat'],
+    'kue-lapis-surabaya': ['tiga lapis', 'selai manis', 'lembut'],
     klepon: ['beraroma pandan', 'gula merah', 'kelapa parut'],
     'putu-ayu': ['bernuansa pandan', 'kelapa parut gurih'],
     'dadar-gulung': ['unti kelapa parut manis', 'lembut dan legit'],
